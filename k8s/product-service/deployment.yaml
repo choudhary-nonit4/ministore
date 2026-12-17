@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: product-service
-          image: ghcr.io/choudhary-nonit4/ministore-product-service:1.0
+          image: ghcr.io/choudhary-nonit4/ministore-product-service:1.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
