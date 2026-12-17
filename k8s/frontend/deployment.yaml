@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ministore-frontend
+  namespace: ministore
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ministore-frontend
+  template:
+    metadata:
+      labels:
+        app: ministore-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/choudhary-nonit4/ministore-frontend:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 64Mi
+          readinessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 20
